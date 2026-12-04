@@ -1,0 +1,10 @@
+/* PROJEKT – components/project/StepCard.js, EntryForm.js; pages/ProjectPage.js */
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 10px 0 22px; }
+.topic { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: var(--bw) solid var(--edge); border-radius: var(--r-lg); background: var(--surface); }
+.topic__k { width: 34px; height: 34px; display: grid; place-items: center; background: var(--signal); color: #111; border: var(--bw) solid var(--edge); border-radius: var(--r); font-family: var(--font-display); font-weight: 800; }
+.pcard { padding: 16px; border: var(--bw) solid var(--edge); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-sm); }
+.pcard__kicker { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vector); }
+.pcard__title { font-size: 1.35rem; margin: 2px 0 6px; }
+.pcard h4 { margin: 14px 0 4px; font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+.pcard--locked { opacity: .65; border-style: dashed; box-shadow: none; }
+.entry-wrap > summary { cursor: pointer; display: inline-flex; padding: 10px 14px; border: var(--bw) solid var(--edge); border-radius: var(--r); background: var(--signal); color: #111; font-weight: 600; box-shadow: var(--shadow-sm); margin-bottom: 12px; }

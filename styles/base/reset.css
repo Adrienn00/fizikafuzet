@@ -1,0 +1,12 @@
+/* Alapbeállítások: egységes kiindulás minden böngészőben. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: var(--fs); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img, svg, canvas { max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--electric); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--electric); outline-offset: 2px; }
+[hidden] { display: none !important; }
+table { border-collapse: collapse; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

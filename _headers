@@ -1,0 +1,4 @@
+# Cloudflare Pages: biztonsági fejlécek (a netlify.toml párja)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

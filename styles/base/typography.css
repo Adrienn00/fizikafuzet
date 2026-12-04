@@ -1,0 +1,28 @@
+/* Betűk és szövegstílusok. Címek: Archivo (széles, erős); szöveg: IBM Plex Sans; számok, címkék: IBM Plex Mono. */
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-weight: 800; font-stretch: 112%; }
+h2 { font-weight: 800; font-size: 1.5rem; }
+h3 { font-weight: 700; font-size: 1.2rem; }
+h4 { font-weight: 700; font-size: 1rem; }
+p { margin: .6em 0; }
+
+/* kis, nagybetűs műszer-felirat a címek fölött */
+.kicker { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 8px; }
+.caption, .small { font-size: 14px; color: var(--ink-2); }
+.hl { color: inherit; background: linear-gradient(transparent 58%, var(--signal) 58%, var(--signal) 92%, transparent 92%); padding: 0 .08em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* a lecke törzsszövege */
+.prose { max-width: 70ch; }
+.prose h3 { font-size: 1.3rem; margin: 1.6em 0 .4em; display: flex; gap: 10px; align-items: baseline; }
+.prose h3::before { content: ""; flex: none; width: 12px; height: 12px; background: var(--signal); border: var(--bw) solid var(--edge); transform: translateY(1px); }
+.prose h4 { margin: 1.2em 0 .3em; }
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li { margin: .25em 0; }
+.prose li::marker { color: var(--vector); }
+
+/* kijelző-stílusú képlet */
+.formula { display: inline-block; margin: 10px 0; padding: 8px 16px; background: #111214; color: var(--signal); font-family: var(--font-mono); font-weight: 600; font-size: 1.15em; border-radius: var(--r); box-shadow: var(--shadow-sm); letter-spacing: .02em; }
+.formula b, .formula i { color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hl { background: none; color: var(--signal); } }
+:root[data-theme="dark"] .hl { background: none; color: var(--signal); }

@@ -1,0 +1,24 @@
+/* GYAKORLÓ TESZT – components/lesson/Quiz.js (a projekt belépője is ezt használja) */
+.quiz { margin: 26px 0; padding: 16px; border: var(--bw) solid var(--edge); border-radius: var(--r-lg); background: var(--surface); }
+.quiz.is-perfect { box-shadow: 4px 4px 0 var(--ok); }
+.quiz__title { font-size: 1.3rem; }
+.quiz__list { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-direction: column; gap: 12px; counter-reset: kerdes; }
+.quiz__list .quiz__q::before { counter-increment: kerdes; content: counter(kerdes) ". "; color: var(--vector); font-family: var(--font-mono); }
+.quiz__item { padding: 12px; border: 1.5px solid var(--hair); border-radius: var(--r); background: var(--bg); margin: 10px 0; }
+.quiz__list .quiz__item { margin: 0; }
+.quiz__q { font-weight: 600; margin-bottom: 8px; }
+.quiz__opts { display: flex; flex-direction: column; gap: 6px; }
+.quiz__opt { position: relative; display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 8px 10px; border: var(--bw) solid var(--hair); border-radius: var(--r); background: var(--surface); cursor: pointer; }
+.quiz__opt:hover { border-color: var(--ink); }
+.quiz__opt input { position: absolute; opacity: 0; pointer-events: none; }
+.quiz__letter { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border: var(--bw) solid var(--edge); border-radius: 4px; font-family: var(--font-mono); font-weight: 600; font-size: 13px; }
+.quiz__opt:has(input:checked) { border-color: var(--edge); background: var(--electric-soft); }
+.quiz__opt:has(input:checked) .quiz__letter { background: var(--ink); color: var(--bg); }
+.quiz__opt:has(input:focus-visible) { outline: 3px solid var(--electric); }
+.quiz__opt.is-right { border-color: var(--ok); background: var(--ok-soft); }
+.quiz__opt.is-right .quiz__letter { background: var(--ok); color: #fff; border-color: var(--ok); }
+.quiz__opt.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+.quiz__why { margin-top: 8px; font-size: 14px; color: var(--ink-2); border-left: 3px solid var(--signal); padding-left: 8px; }
+.quiz__score { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; }
+.match { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 6px 0; }
+.match select { min-height: 40px; border: var(--bw) solid var(--edge); border-radius: var(--r); background: var(--surface); padding: 4px 8px; }

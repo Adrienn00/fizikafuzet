@@ -1,0 +1,22 @@
+/* FÜLSÁV – components/ui/Tabs.js
+   .tabs--dock: a lecke fülei. Asztali gépen tapadó sáv a tartalom fölött, telefonon alul rögzítve.
+   .tabs--pill: kisebb fülek (tanári felület, projekt). */
+.tabs--dock { position: sticky; top: 78px; z-index: 6; margin: 18px 0 22px; }
+.tabs--dock .tabs__track { display: flex; border: var(--bw) solid var(--edge); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.tabs--dock .tabs__item { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 8px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; border-right: var(--bw) solid var(--edge); background: none; border-top: 0; border-bottom: 0; border-left: 0; }
+.tabs--dock .tabs__item:last-child { border-right: 0; }
+.tabs--dock .tabs__item:hover { background: var(--surface-2); }
+.tabs--dock .tabs__item.is-active { background: var(--signal); color: #111; }
+
+@media (max-width: 720px) {
+  .tabs--dock { position: fixed; top: auto; left: 0; right: 0; bottom: 0; margin: 0; z-index: 20; }
+  .tabs--dock .tabs__track { border-radius: 0; border-width: var(--bw) 0 0; box-shadow: 0 -4px 0 rgba(0,0,0,.06); padding-bottom: env(safe-area-inset-bottom); }
+  .tabs--dock .tabs__item { flex-direction: column; gap: 3px; padding: 8px 2px 9px; font-size: 11.5px; min-height: var(--dock-h); border-right-width: 1px; }
+  body:has(.tabs--dock) main { padding-bottom: calc(var(--dock-h) + 40px + env(safe-area-inset-bottom)); }
+}
+
+.tabs--pill { margin: 8px 0 18px; }
+.tabs--pill .tabs__track { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs--pill .tabs__item { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: var(--bw) solid var(--edge); border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
+.tabs--pill .tabs__item.is-active { background: var(--ink); color: var(--bg); }
+.tabs__badge { font-family: var(--font-mono); font-size: 11px; background: var(--vector); color: #fff; border-radius: 999px; padding: 0 6px; }

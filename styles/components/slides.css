@@ -1,0 +1,20 @@
+/* DIAVETÍTŐ – components/lesson/SlideShow.js (a tanárnő PowerPoint-diái a Tanári vázlat fülön) */
+.slides { margin: 8px 0 26px; outline: none; }
+.slides__stage { background: #111; border: var(--bw) solid var(--edge); border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; }
+.slides__img { display: block; width: 100%; height: 100%; object-fit: contain; cursor: pointer; user-select: none; }
+.slides__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.slides__count { font-family: var(--font-mono); font-size: 15px; min-width: 70px; text-align: center; }
+.slides__dl { margin-left: auto; font-size: 14px; }
+.slides:focus-visible .slides__stage { box-shadow: 0 0 0 3px var(--signal); }
+
+/* teljes képernyő: csak a dia, fekete háttéren; a lapozósáv halványan alul */
+.slides:fullscreen, .slides.is-full { margin: 0; background: #000; display: flex; flex-direction: column; justify-content: center; }
+.slides.is-full { position: fixed; inset: 0; z-index: 100; }
+.slides:fullscreen .slides__stage, .slides.is-full .slides__stage { border: 0; border-radius: 0; flex: 1; aspect-ratio: auto; background: #000; }
+.slides:fullscreen .slides__bar, .slides.is-full .slides__bar { position: absolute; left: 0; right: 0; bottom: 8px; justify-content: center; margin: 0; opacity: .15; transition: opacity .2s; }
+.slides:fullscreen .slides__bar:hover, .slides.is-full .slides__bar:hover { opacity: 1; }
+.slides:fullscreen .slides__count, .slides:fullscreen .slides__dl, .slides.is-full .slides__count, .slides.is-full .slides__dl { color: #fff; }
+.slides:fullscreen .slides__dl, .slides.is-full .slides__dl { margin-left: 16px; }
+
+.tanari-szoveg { margin-top: 10px; }
+.tanari-szoveg > summary { cursor: pointer; font-weight: 600; padding: 8px 0; }

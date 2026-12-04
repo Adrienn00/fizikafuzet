@@ -1,0 +1,18 @@
+/* GOMB – components/ui/Button.js
+   .btn--primary (sárga) · --ink (fekete) · --ghost (keretes) · --ok · --danger · --sm · --block · --icon */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px;
+  border: var(--bw) solid var(--edge); border-radius: var(--r); background: var(--signal); color: #111; box-shadow: var(--shadow-sm);
+  font-family: var(--font-body); font-weight: 600; font-size: 15px; line-height: 1.1; text-decoration: none; white-space: nowrap;
+  transition: transform .08s ease, box-shadow .08s ease; }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--shadow-c); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--shadow-c); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.btn .icon { flex: none; }
+.btn--ink { background: var(--ink); color: var(--bg); }
+.btn--ghost { background: var(--surface); color: var(--ink); }
+.btn--ok { background: var(--ok); color: #fff; }
+.btn--danger { background: var(--surface); color: var(--bad); border-color: var(--bad); box-shadow: 2px 2px 0 var(--bad); }
+.btn--sm { min-height: 36px; padding: 5px 11px; font-size: 14px; }
+.btn--block { width: 100%; }
+.btn--icon { padding-left: 10px; padding-right: 10px; }
+.btn.is-on { background: var(--signal); color: #111; }

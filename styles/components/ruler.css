@@ -1,0 +1,9 @@
+/* MÉRŐSZALAG-HALADÁSJELZŐ – components/ui/Ruler.js
+   A háttérben milliméter- és centiméterbeosztás, a kitöltés jelzősárga. */
+.ruler { width: 100%; }
+.ruler__scale { position: relative; height: 22px; border: var(--bw) solid var(--edge); border-radius: 3px; background-color: var(--surface);
+  background-image: linear-gradient(90deg, var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+  background-size: 6px 6px, 30px 11px; background-repeat: repeat-x; background-position: 0 0, 0 0; overflow: hidden; }
+.ruler__fill { position: absolute; inset: 0 auto 0 0; background: var(--signal); mix-blend-mode: multiply; border-right: var(--bw) solid var(--edge); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ruler__fill { mix-blend-mode: normal; opacity: .85; } }
+.ruler__legend { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); margin-top: 4px; }

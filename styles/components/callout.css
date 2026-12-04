@@ -1,0 +1,27 @@
+/* KIEMELŐ DOBOZ – components/ui/Callout.js
+   A bal oldali vastag sáv színe mutatja a fajtát; a cím műszer-felirat stílusú. */
+.callout { position: relative; margin: 18px 0; padding: 14px 16px 12px 20px; background: var(--surface); border: var(--bw) solid var(--edge); border-left-width: 8px; border-radius: var(--r); }
+.callout__title { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+.callout__body > :first-child { margin-top: 0; }
+.callout__body > :last-child { margin-bottom: 0; }
+.callout__body ul { padding-left: 1.2em; margin: 4px 0; }
+.callout--def { border-left-color: var(--ok); }
+.callout--def .callout__title { color: var(--ok); }
+.callout--tudd, .callout--jegyezd { border-left-color: var(--signal); background: color-mix(in srgb, var(--signal) 14%, var(--surface)); }
+.callout--kiserlet { border-left-color: var(--electric); }
+.callout--kiserlet .callout__title { color: var(--electric); }
+.callout--pelda { border-left-color: var(--ink-2); }
+.callout--erdekes { border-left-color: #9b5de5; }
+.callout--figyelj { border-left-color: var(--bad); background: var(--bad-soft); }
+.callout--tanar { border-left-color: var(--electric); background: var(--electric-soft); border-style: dashed; }
+
+/* A tanári óravázlat jelölései (a tanárnő PDF-jeinek mintájára) */
+.callout--csinald, .callout--mondd, .callout--kerdezd { margin: 10px 0; padding: 8px 14px 8px 16px; border-width: 0; border-left-width: 5px; border-left-style: solid; background: transparent; display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: start; }
+.callout--csinald .callout__title, .callout--mondd .callout__title, .callout--kerdezd .callout__title { margin: 2px 0 0; font-size: 12px; }
+.callout--csinald { border-left-color: #c06a12; } .callout--csinald .callout__title { color: #c06a12; }
+.callout--mondd { border-left-color: var(--electric); } .callout--mondd .callout__title { color: var(--electric); } .callout--mondd .callout__body { font-style: italic; }
+.callout--kerdezd { border-left-color: #8a4fd6; } .callout--kerdezd .callout__title { color: #8a4fd6; }
+@media (max-width: 560px) { .callout--csinald, .callout--mondd, .callout--kerdezd { grid-template-columns: 1fr; gap: 2px; } }
+.tablara { margin: 22px 0 6px; padding: 8px 14px; background: #2f5e4e; color: #fff; font-weight: 700; border-radius: var(--r); }
+.vazlat--tanari h4 { display: flex; justify-content: space-between; gap: 10px; margin-top: 26px; padding: 7px 12px; background: #1f4e79; color: #fff; border-radius: var(--r); font-size: 17px; }
+.vazlat--tanari .tablara + * { margin-top: 6px; }

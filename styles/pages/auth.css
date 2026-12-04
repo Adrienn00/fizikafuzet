@@ -1,0 +1,16 @@
+/* BELÉPÉS / REGISZTRÁCIÓ – pages/LoginPage.js */
+.auth { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; align-items: start; margin-top: 10px; }
+.auth__card { padding: 22px; border: var(--bw) solid var(--edge); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); }
+.auth__card--alt { background: var(--bg); box-shadow: none; border-style: dashed; }
+.auth__title { font-size: 2rem; margin-bottom: 14px; }
+
+/* Regisztráció: diák vagy tanár */
+.role-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 12px; }
+.role-pick__opt { position: relative; }
+.role-pick__opt input { position: absolute; opacity: 0; }
+.role-pick__opt span { display: block; text-align: center; padding: 9px 10px; border: var(--bw) solid var(--edge); border-radius: var(--r); font-weight: 600; cursor: pointer; background: var(--surface); }
+.role-pick__opt input:checked + span { background: var(--signal); color: var(--signal-ink); box-shadow: var(--shadow-sm); }
+.role-pick__opt input:focus-visible + span { outline: 3px solid var(--electric); outline-offset: 2px; }
+
+/* kötelező belépés: rövid magyarázat a kártyák fölött */
+.auth__intro { max-width: 60ch; margin: 0 0 18px; font-size: 1.1rem; }

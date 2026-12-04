@@ -1,0 +1,38 @@
+/* LEVEZETETT MEGOLDÁS ÉS „MEGOLDVA” FÜL – components/lesson/WorkedSolution.js, pages/LessonPage.js
+   Füzetszerű felépítés: Adatok | Keresett → számozott lépések → kiemelt válasz → „Miért így?” */
+.worked { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.worked__label { display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+.worked__data { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.worked__box { padding: 10px 12px; border: var(--bw) solid var(--edge); border-radius: var(--r); background: var(--surface); }
+.worked__box ul { list-style: none; margin: 0; padding: 0; font-family: var(--font-mono); font-size: 15px; }
+.worked__box--find { background: var(--electric-soft); }
+.worked__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: lepes; }
+.worked__step { position: relative; padding: 10px 12px 10px 48px; border-left: 3px solid var(--vector); background: var(--surface); border-radius: 0 var(--r) var(--r) 0; }
+.worked__step::before { counter-increment: lepes; content: counter(lepes); position: absolute; left: 10px; top: 10px; width: 26px; height: 26px; display: grid; place-items: center; background: var(--vector); color: #fff; font-family: var(--font-mono); font-weight: 600; font-size: 13px; border-radius: 50%; }
+.worked__step strong { display: block; margin-bottom: 2px; }
+.worked__step .formula { font-size: 1em; margin: 4px 0; }
+.worked__step table { margin: 8px 0; border: var(--bw) solid var(--edge); font-size: 14px; }
+.worked__step th, .worked__step td { border: 1px solid var(--hair); padding: 3px 8px; }
+.worked__answer { padding: 12px 14px; border: var(--bw) solid var(--edge); border-radius: var(--r); background: var(--signal); color: #111; box-shadow: var(--shadow-sm); }
+.worked__answer .worked__label { color: #333; }
+.worked__why { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1.5px dashed var(--ink-3); border-radius: var(--r); font-size: 15px; }
+.worked__why .icon { flex: none; margin-top: 3px; color: var(--wait); }
+
+/* „Megoldva” fül */
+.solved { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.solved__item { padding: 14px; border: var(--bw) solid var(--edge); border-radius: var(--r-lg); background: var(--bg); }
+.solved__head { display: grid; grid-template-columns: 44px 1fr; gap: 10px; }
+.solved__orig { margin-top: 6px; }
+.solved__orig .prose { max-width: none; }
+.solved__reveal { margin-top: 12px; }
+.solved__reveal > summary, .task__solution > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: var(--bw) solid var(--edge); border-radius: var(--r); background: var(--surface); font-weight: 600; box-shadow: var(--shadow-sm); list-style: none; }
+.solved__reveal > summary::-webkit-details-marker, .task__solution > summary::-webkit-details-marker { display: none; }
+.solved__reveal[open] > summary, .task__solution[open] > summary { background: var(--ink); color: var(--bg); }
+
+/* Kidolgozott feladat (a lecke kidolgozott példái a Megoldva fülön) */
+.solved__item--example { background: var(--surface); }
+.solved__item--example .task__no { color: var(--ok); }
+.solved__kicker { margin: 0 0 4px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.solved__item--example .prose { max-width: none; }
+.solved__body { margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--ok); background: var(--ok-soft); border-radius: 0 var(--r) var(--r) 0; }
+.solved__body > :first-child { margin-top: 0; } .solved__body > :last-child { margin-bottom: 0; }

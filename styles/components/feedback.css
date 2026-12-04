@@ -1,0 +1,16 @@
+/* ÜZENET, CÍMKE, ÜRES ÁLLAPOT – components/ui/Feedback.js */
+.alert { margin: 14px 0; padding: 12px 14px; border: var(--bw) solid var(--edge); border-radius: var(--r); font-size: 15px; }
+.alert--info { background: var(--electric-soft); }
+.alert--ok { background: var(--ok-soft); }
+.alert--bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.alert--warn { background: var(--wait-soft); }
+
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border: 1.5px solid currentColor; border-radius: 999px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.chip--plain { color: var(--ink-2); }
+.chip--ok { color: var(--ok); }
+.chip--bad { color: var(--bad); }
+.chip--wait { color: var(--wait); background: var(--wait-soft); }
+.chip--signal { color: #111; background: var(--signal); border-color: var(--edge); }
+
+.empty { margin: 16px 0; padding: 22px; border: var(--bw) dashed var(--ink-3); border-radius: var(--r-lg); color: var(--ink-2); }
+.empty strong { display: block; color: var(--ink); font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 6px; }

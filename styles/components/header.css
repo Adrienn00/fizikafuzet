@@ -1,0 +1,24 @@
+/* FEJLÉC – components/layout/Header.js
+   Alul mérőszalag-csík (mm és cm beosztás). */
+.header { position: sticky; top: 0; z-index: 10; background: var(--surface); padding-top: env(safe-area-inset-top); }
+.header__inner { display: flex; align-items: center; gap: 14px; min-height: 62px; }
+.header__ruler { height: 12px; border-top: var(--bw) solid var(--edge); background-color: var(--surface);
+  background-image: linear-gradient(90deg, var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1.5px, transparent 1.5px);
+  background-size: 8px 4px, 40px 7px, 80px 11px; background-repeat: repeat-x; }
+.brand { display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; flex: none; }
+.brand__mark { width: 36px; height: 36px; display: grid; place-items: center; background: var(--signal); color: #111; border: var(--bw) solid var(--edge); border-radius: var(--r); box-shadow: var(--shadow-sm); }
+.brand__word { font-family: var(--font-display); font-weight: 800; font-stretch: 115%; font-size: 18px; letter-spacing: .02em; }
+.brand__word b { color: var(--electric); }
+.header__nav { display: flex; gap: 4px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.header__link { padding: 7px 12px; border: var(--bw) solid transparent; border-radius: var(--r); color: var(--ink); text-decoration: none; font-family: var(--font-mono); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.header__link:hover { border-color: var(--hair); }
+.header__link.is-active { background: var(--ink); color: var(--bg); }
+.header__user { display: flex; align-items: center; gap: 8px; flex: none; }
+.header__name { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-2); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 720px) {
+  .header__inner { flex-wrap: wrap; gap: 6px 10px; padding-top: 8px; padding-bottom: 8px; min-height: 0; }
+  .brand__word { font-size: 16px; }
+  .header__nav { order: 3; flex-basis: 100%; }
+  .header__user { margin-left: auto; }
+  .header__name { display: none; }
+}
