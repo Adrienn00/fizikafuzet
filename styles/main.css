@@ -1,0 +1,40 @@
+/* =====================================================================
+   FŐ STÍLUSFÁJL – csak összefogja a többit, a sorrend számít.
+   base/       alapok (tokenek, betűk, elrendezés)
+   components/ egy fájl = egy komponens (src/components/… párja)
+   pages/      oldalankénti elrendezés
+   ===================================================================== */
+@import url("base/tokens.css");
+@import url("base/reset.css");
+@import url("base/typography.css");
+@import url("base/layout.css");
+
+@import url("components/button.css");
+@import url("components/tabs.css");
+@import url("components/callout.css");
+@import url("components/feedback.css");
+@import url("components/ruler.css");
+@import url("components/field.css");
+@import url("components/step-dots.css");
+@import url("components/header.css");
+@import url("components/lesson-row.css");
+@import url("components/explainer.css");
+@import url("components/quiz.css");
+@import url("components/practice.css");
+@import url("components/task.css");
+@import url("components/worked.css");
+@import url("components/slides.css");
+@import url("components/experiment.css");
+@import url("components/widget.css");
+@import url("components/project.css");
+@import url("components/status.css");
+
+@import url("pages/home.css");
+@import url("pages/grade.css");
+@import url("pages/lesson.css");
+@import url("pages/auth.css");
+@import url("pages/teacher.css");
+@import url("pages/schedule.css");
+
+/* téma („Plakát”) – mindig a legvégén */
+@import url("theme/plakat.css");

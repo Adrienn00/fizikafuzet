@@ -1,0 +1,31 @@
+/* HALADÁSJELZŐ – components/lesson/StatusBar.js (csak a tanár látja) */
+.status { margin: 14px 0 0; padding: 12px 14px; border: var(--bw) solid var(--edge); border-left-width: 6px; border-radius: var(--r-lg); background: var(--surface); }
+.status--ok { border-left-color: var(--ok); }
+.status--bad { border-left-color: var(--bad); }
+.status__main { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.status__badge { font: 700 13px var(--font-mono); text-transform: uppercase; letter-spacing: .05em; padding: 3px 10px; border-radius: 4px; background: var(--ok-soft); color: var(--ok); }
+.status--bad .status__badge { background: var(--bad-soft); color: var(--bad); }
+.status__item { font-size: 15px; color: var(--ink-2); }
+.status__item b { color: var(--ink); }
+.status__item--bad { color: var(--bad); }
+.status__late { margin: 8px 0 0; font-size: 15px; color: var(--bad); }
+.status__fore { margin: 8px 0 0; }
+.status__next { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--hair); }
+.status__next li { display: grid; grid-template-columns: 44px 1fr auto auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--hair); }
+.status__n { font: 800 20px var(--font-display); }
+.status__t { font-weight: 600; }
+.status__d { font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); }
+@media (max-width: 560px) { .status__next li { grid-template-columns: 36px 1fr; } .status__d, .status__next .btn { grid-column: 2; justify-self: start; } }
+
+/* Lecke sor állapota (tanári nézet) */
+.lrow__state { font: 700 11px var(--font-mono); letter-spacing: .06em; padding: 2px 7px; border-radius: 3px; margin-left: 8px; vertical-align: 2px; }
+.lrow__state { background: var(--surface-2); color: var(--ink-2); }
+.lrow__state--held { background: var(--ok-soft); color: var(--ok); }
+.lrow__state--late { background: var(--bad-soft); color: var(--bad); }
+
+/* Vázlat fül */
+.vazlat { padding: 6px 0; }
+.vazlat--tanari { padding: 4px 0; }
+.vazlat-empty { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border: 1.5px dashed var(--ink-3); border-radius: var(--r-lg); color: var(--ink-2); }
+.vazlat-empty p { margin: 0; }
+.teacher-badge { display: inline-flex; align-items: center; gap: 6px; color: var(--wait); font-weight: 600; }

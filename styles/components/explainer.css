@@ -1,0 +1,27 @@
+/* ANIMÁLT MAGYARÁZAT – components/lesson/ExplainerPlayer.js
+   Fekete keretes „labor-képernyő” finom milliméterpapír-háttérrel, alatta felirat és vezérlők. */
+.explainer { border: var(--bw) solid var(--edge); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.explainer__head { padding: 14px 16px 10px; border-bottom: var(--bw) solid var(--edge); }
+.explainer__kicker { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.explainer__title { font-size: clamp(20px, 3vw, 26px); margin-top: 2px; }
+.explainer__stage { position: relative; aspect-ratio: 16 / 9; background-color: var(--surface);
+  background-image: linear-gradient(var(--hair) 1px, transparent 1px), linear-gradient(90deg, var(--hair) 1px, transparent 1px);
+  background-size: 20px 20px; background-position: -1px -1px; }
+.explainer__stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.explainer__big-play { position: absolute; inset: 0; margin: auto; width: 88px; height: 88px; display: grid; place-items: center; border-radius: 50%; border: 3px solid var(--edge); background: var(--signal); color: #111; box-shadow: var(--shadow); transition: transform .12s; }
+.explainer__big-play svg { position: static; width: 40px; height: 40px; margin-left: 6px; }
+.explainer__big-play:hover { transform: scale(1.06); }
+.explainer.is-playing .explainer__big-play { display: none; }
+.explainer__scene-no { position: absolute; top: 10px; right: 10px; padding: 2px 8px; background: var(--ink); color: var(--bg); font-family: var(--font-mono); font-size: 12px; border-radius: 3px; }
+.explainer__progress { display: flex; gap: 4px; border-top: var(--bw) solid var(--edge); background: var(--surface-2); }
+.explainer__seg { flex: 1; height: 7px; background: var(--hair); }
+.explainer__seg i { display: block; height: 100%; width: 0; background: var(--vector); }
+.explainer__caption { padding: 14px 16px 4px; min-height: 112px; }
+.explainer__caption strong { font-family: var(--font-display); font-size: 1.1rem; }
+.explainer__caption p { margin: 4px 0 0; font-size: 1.05rem; max-width: 70ch; }
+.explainer__controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 16px 16px; }
+.explainer__facts { border-top: var(--bw) solid var(--edge); padding: 14px 16px 6px; background: color-mix(in srgb, var(--signal) 12%, var(--surface)); }
+.explainer__facts h4 { display: flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+.explainer__facts ul { padding-left: 1.2em; }
+.explainer__facts li { margin: 6px 0; }
+@media (max-width: 560px) { .explainer__caption { min-height: 150px; } .explainer__big-play { width: 68px; height: 68px; } }

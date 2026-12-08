@@ -1,0 +1,47 @@
+/* KÍSÉRLETEZŐK KERETE – src/widgets/*.js
+   A kísérletezők belseje egyszerű osztályokat használ (.row, .readout, .small, .btn). */
+.widget { margin: 18px 0; padding: 16px; border: var(--bw) solid var(--edge); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-sm); }
+.widget > h3 { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; margin-bottom: 6px; }
+.widget > h3::before { content: "▶"; font-size: 12px; color: var(--vector); }
+.widget svg, .widget canvas { max-width: 100%; height: auto; display: block; }
+.widget .row label { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
+.widget input[type="range"] { accent-color: var(--vector); width: 140px; }
+.widget input[type="number"], .widget select, .widget input.ans { min-height: 38px; padding: 4px 8px; border: var(--bw) solid var(--edge); border-radius: var(--r); background: var(--bg); }
+.widget table { border: var(--bw) solid var(--edge); font-size: 14px; }
+.widget th, .widget td { border: 1px solid var(--hair); padding: 4px 8px; }
+.readout { font-family: var(--font-mono); font-weight: 600; color: var(--electric); }
+.panel__intro { color: var(--ink-2); margin-top: 0; }
+
+/* SEBESSÉGMÉRŐ – widgets/sebessegmero.js (a „Műszerfal” terv műszere) */
+.smr { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+.smr__gauge { flex: 0 1 340px; position: relative; color: var(--ink); }
+.smr__gauge svg { width: 100%; height: auto; display: block; }
+.smr__needle { transform-origin: 150px 150px; transition: transform .7s var(--spring, cubic-bezier(.3,1.6,.4,1)); }
+.smr__sticker { position: absolute; right: -4px; top: 0; width: 82px; height: 82px; border-radius: 50%; display: grid; place-items: center; background: var(--electric); color: #fff; border: 3px solid var(--edge); font-family: var(--font-display); font-weight: 800; font-size: 22px; animation: smr-sway 3s ease-in-out infinite; }
+@keyframes smr-sway { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(-2deg) scale(1.05); } }
+.smr__dash { flex: 1 1 280px; background: var(--panel, #11110f); color: var(--panel-ink, #f2eee4); border-radius: 26px; padding: 20px 24px; }
+.smr__dash input { width: 100%; accent-color: var(--signal); height: 30px; }
+.smr__label { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; letter-spacing: .14em; }
+.smr__read { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; margin-top: 6px; font-family: var(--font-mono); }
+.smr__read b { font-family: var(--font-display); font-size: clamp(44px, 7vw, 68px); letter-spacing: -.04em; line-height: 1; }
+.smr__read i { font-style: normal; font-family: var(--font-display); font-weight: 800; font-size: 34px; color: var(--signal); }
+.smr__ms { color: #ffb199; }
+.smr__road { position: relative; height: 92px; margin-top: 16px; background: #3a3a36; border-radius: 18px; overflow: hidden; }
+.smr__lane { position: absolute; left: 0; right: 0; top: 43px; height: 6px; background: repeating-linear-gradient(90deg, #f2eee4 0 34px, transparent 34px 70px); animation: smr-lane 1s linear infinite; }
+@keyframes smr-lane { to { background-position: -70px 0; } }
+.smr__car { position: absolute; top: 16px; left: -120px; animation: smr-car 6s linear infinite; }
+@keyframes smr-car { from { left: -120px; } to { left: 100%; } }
+.smr__things { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 8px; }
+.smr__thing { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; text-align: left; padding: 14px 16px; min-height: 120px; border: var(--bw) solid var(--edge); border-radius: 20px; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; transition: transform .35s var(--spring, ease), box-shadow .35s; }
+.smr__thing:hover { transform: translateY(-6px) rotate(-1.5deg); box-shadow: 0 12px 0 -4px var(--edge); }
+.smr__thing.is-on { transform: translateY(-6px); box-shadow: 0 12px 0 -4px var(--signal); background: var(--signal-soft, #ffe3d6); }
+.smr__tname { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: -.03em; }
+.smr__tk { font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); }
+.smr__tms { font-family: var(--font-display); font-weight: 800; font-size: 28px; letter-spacing: -.03em; }
+.smr__tms small { font-family: var(--font-mono); font-size: 12px; font-weight: 500; }
+.smr__bars { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.smr__bar { display: flex; align-items: center; gap: 12px; }
+.smr__bar span { width: 90px; font-family: var(--font-mono); font-size: 13px; }
+.smr__bar div { flex: 1; height: 16px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.smr__bar i { display: block; height: 100%; background: var(--ink); border-radius: 99px; transition: background .3s; }
+.smr__bar i.is-on { background: var(--signal); }

@@ -1,0 +1,23 @@
+/* ÉVFOLYAM-OLDAL – pages/GradePage.js */
+.module { margin: 34px 0; }
+.module__head { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; margin-bottom: 14px; }
+.module__no { min-width: 58px; height: 58px; padding: 0 8px; display: grid; place-items: center; background: #111214; color: var(--signal); border: var(--bw) solid var(--edge); font-family: var(--font-display); font-weight: 800; font-stretch: 115%; font-size: 26px; border-radius: var(--r); }
+.module__title { font-size: clamp(20px, 3vw, 28px); }
+.module__meta { margin: 2px 0 0; font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); }
+.module--empty .module__no { background: var(--surface-2); color: var(--ink-3); }
+.module__plan summary { cursor: pointer; font-weight: 600; color: var(--electric); }
+.week { margin: 16px 0; }
+.week__label { display: flex; gap: 10px; align-items: baseline; font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+.week__label span { color: var(--ink-3); text-transform: none; letter-spacing: 0; font-weight: 400; }
+@media (max-width: 560px) { .module__head { grid-template-columns: auto 1fr; } .module__head > .btn { grid-column: 1 / -1; justify-self: start; } }
+
+/* Tartalék hét (nincs rá új lecke) és a modul utáni vakáció */
+.week--spare .week__note { margin: 0; padding: 10px 14px; border: 1.5px dashed var(--ink-3); border-radius: var(--r); color: var(--ink-2); font-size: 15px; }
+.vacation { display: flex; align-items: center; gap: 10px; margin: 6px 0 28px; padding: 10px 14px; border-radius: var(--r); background: var(--wait-soft); color: var(--ink); font-family: var(--font-mono); font-size: 13.5px; font-weight: 600; letter-spacing: .02em; }
+.vacation::before { content: "☀"; font-size: 18px; color: var(--wait); }
+
+/* Órarend: osztályválasztó és megjegyzés az évfolyam-oldalon */
+.class-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.class-pick__btn { font: 600 15px var(--font-mono); padding: 6px 14px; border: var(--bw) solid var(--edge); border-radius: var(--r); background: var(--surface); color: var(--ink); cursor: pointer; }
+.class-pick__btn.is-active { background: var(--signal); color: var(--signal-ink); box-shadow: var(--shadow-sm); }
+.sched-note { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; color: var(--ink-2); font-size: 15px; }

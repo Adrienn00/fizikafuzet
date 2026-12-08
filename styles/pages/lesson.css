@@ -1,0 +1,24 @@
+/* LECKE-OLDAL ÉS KIVETÍTÉS – pages/LessonPage.js */
+.lesson__bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.lesson__head { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; margin: 18px 0 4px; }
+.lesson__no { min-width: 84px; height: 84px; padding: 0 10px; display: grid; place-items: center; background: var(--signal); color: #111; border: var(--bw) solid var(--edge); border-radius: var(--r-lg); box-shadow: var(--shadow); font-family: var(--font-display); font-weight: 800; font-stretch: 115%; font-size: 44px; }
+.lesson__title { font-size: clamp(28px, 5vw, 46px); }
+.lesson__head .kicker { margin-bottom: 6px; }
+.panel { min-height: 40vh; }
+.pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 36px; padding-top: 18px; border-top: var(--bw) solid var(--edge); }
+@media (max-width: 560px) { .lesson__head { grid-template-columns: 1fr; gap: 10px; } .lesson__no { min-width: 60px; height: 60px; font-size: 30px; justify-self: start; } }
+
+/* kivetítés: nagyobb betű, nincs fejléc, a fülsáv marad */
+.present-bar { display: none; }
+body.present { --fs: 21px; }
+body.present .header, body.present .demo-banner, body.present .lesson__bar, body.present .pager { display: none; }
+body.present .wrap { max-width: 1240px; }
+body.present .present-bar { display: flex; gap: 6px; position: fixed; right: 14px; bottom: 14px; z-index: 30; }
+body.present .tabs--dock { top: 8px; }
+@media (max-width: 720px) { body.present .present-bar { bottom: calc(var(--dock-h) + 12px); } }
+@media (max-width: 720px) { [data-act="present"] { display: none; } }
+.lesson__tanterv { margin: 8px 0 0; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-2); }
+
+/* Több régi leckéből összevont óra (VI. o. tanmenet): részek a saját címükkel */
+.resz + .resz { margin-top: 30px; padding-top: 18px; border-top: 2px dashed var(--hair); }
+.resz__cim { font-size: clamp(18px, 2.4vw, 22px); color: var(--ink-2); margin: 0 0 6px; }

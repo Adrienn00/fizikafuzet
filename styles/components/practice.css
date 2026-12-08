@@ -1,0 +1,17 @@
+/* SZÁMOLÓS GYAKORLÓ – components/lesson/Practice.js
+   Számológép-kijelző hangulat: fekete fejléc, sárga mono betűk. */
+.practice { margin: 18px 0; border: var(--bw) solid var(--edge); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-sm); overflow: hidden; }
+.practice__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 14px; background: #111214; color: #f1efe7; }
+.practice__kicker { font-family: var(--font-mono); font-size: 12px; color: var(--signal); text-transform: uppercase; letter-spacing: .1em; }
+.practice__title { font-size: 1.05rem; flex: 1; color: #f1efe7; }
+.practice__streak { font-family: var(--font-mono); font-size: 13px; color: var(--signal); }
+.practice__q { padding: 0 14px; margin: 14px 0 10px; font-size: 1.08rem; }
+.practice__answer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 0 14px; }
+.practice__input { width: 140px; min-height: 46px; padding: 8px 12px; border: var(--bw) solid var(--edge); border-radius: var(--r); background: var(--bg); font-family: var(--font-mono); font-size: 18px; font-weight: 600; }
+.practice__unit { font-family: var(--font-mono); font-weight: 600; margin-right: 6px; }
+.practice__result { padding: 8px 14px 0; min-height: 30px; font-weight: 600; }
+.practice__result.is-ok { color: var(--ok); }
+.practice__result.is-bad { color: var(--bad); }
+.practice__solution { margin: 6px 14px 14px; padding: 8px 12px; border: 1.5px dashed var(--ink-3); border-radius: var(--r); background: var(--bg); }
+.practice__solution summary { cursor: pointer; font-weight: 600; color: var(--electric); }
+.practice__solution div { margin-top: 6px; font-family: var(--font-mono); font-size: 15px; }

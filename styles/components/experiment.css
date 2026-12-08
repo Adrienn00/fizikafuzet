@@ -1,0 +1,41 @@
+/* KÍSÉRLET-KÁRTYA – components/lesson/Experiment.js
+   Laborlap-hatás: kék fejléc-sáv, eszközlista és lépések egymás mellett, lenyitható következtetés. */
+.exp { margin: 0 0 22px; border: var(--bw) solid var(--edge); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.exp__head { padding: 12px 16px; background: var(--electric-soft); border-bottom: var(--bw) solid var(--edge); }
+.exp__no { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--electric); }
+.exp__title { margin: 4px 0 0; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.2; }
+.exp__q { margin: 6px 0 0; font-style: italic; color: var(--ink-2); }
+.exp__body { padding: 12px 16px; max-width: none; }
+.exp__grid { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 0; }
+.exp__part { padding: 12px 16px; }
+.exp__grid .exp__part + .exp__part { border-left: 1px solid var(--hair); }
+.exp__tools { background: var(--bg); }
+.exp__label { margin: 0 0 6px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.exp__part ul, .exp__part ol { margin: 0; padding-left: 1.3em; }
+.exp__part li + li { margin-top: 4px; }
+.exp__watch { border-top: 1px solid var(--hair); background: color-mix(in srgb, var(--signal) 14%, var(--surface)); }
+.exp__warn { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 16px; border-top: 1px solid var(--hair); background: var(--bad-soft); }
+.exp__warn .icon { flex: none; margin-top: 3px; color: var(--bad); }
+.exp__table { border-collapse: collapse; font-family: var(--font-mono); font-size: 14px; }
+.exp__table th, .exp__table td { border: 1px solid var(--ink-3); padding: 4px 10px; min-width: 64px; height: 28px; text-align: center; }
+.exp__table th { background: var(--bg); }
+.exp > .exp__part:not(.exp__watch) { border-top: 1px solid var(--hair); }
+.exp__concl { margin: 0; padding: 12px 16px; border-top: 1px solid var(--hair); }
+.exp__concl > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: var(--bw) solid var(--edge); border-radius: var(--r); background: var(--surface); font-weight: 600; box-shadow: var(--shadow-sm); list-style: none; }
+.exp__concl > summary::-webkit-details-marker { display: none; }
+.exp__concl[open] > summary { background: var(--ok); color: #fff; border-color: var(--ok); }
+.exp__concl .prose { margin-top: 10px; max-width: none; }
+.exp__teacher { margin: 0; padding: 10px 16px; border-top: 1.5px dashed var(--electric); background: var(--electric-soft); font-size: 15px; }
+.exp__src { margin: 0; padding: 8px 16px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--ink-3); }
+.lab-head { display: flex; align-items: center; gap: 8px; margin: 28px 0 10px; font-family: var(--font-display); font-size: 1.25rem; }
+.lab-head:first-child { margin-top: 0; }
+.exp-pointer { display: flex; align-items: center; gap: 10px; margin: 22px 0 0; padding: 12px 14px; border: var(--bw) solid var(--edge); border-radius: var(--r); background: var(--electric-soft); font-weight: 600; text-decoration: none; color: var(--ink); box-shadow: var(--shadow-sm); }
+.exp-pointer:hover { background: var(--electric); color: #fff; }
+@media (max-width: 720px) {
+  .exp__grid { grid-template-columns: 1fr; }
+  .exp__grid .exp__part + .exp__part { border-left: 0; border-top: 1px solid var(--hair); }
+}
+
+/* a kísérlet rajza (k.abra) */
+.exp__fig { margin: 18px 22px 4px; }
+.exp__fig figcaption { font-size: .92rem; color: var(--muted, #555); margin-top: 6px; }

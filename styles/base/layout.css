@@ -1,0 +1,35 @@
+/* Oldalszerkezet: keret, sorok, közös oldalfej. */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
+main { padding: 28px 0 72px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.row--tight { gap: 6px; margin: 0; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+
+.page-head { margin: 8px 0 26px; }
+.page-head--row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; }
+.page-head__title { font-size: clamp(32px, 6vw, 56px); }
+.page-head__lead { color: var(--ink-2); max-width: 60ch; font-size: 1.05rem; }
+.section-title { margin: 30px 0 12px; }
+
+.crumbs { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-mono); font-size: 13px; color: var(--ink-2); }
+.crumbs a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--hair); }
+.crumbs a:hover { color: var(--ink); border-color: var(--ink); }
+.crumbs__sep { color: var(--ink-3); }
+
+.demo-banner { background: var(--signal); color: #111; font-size: 14px; border-bottom: var(--bw) solid var(--edge); }
+.demo-banner .wrap { padding-top: 6px; padding-bottom: 6px; }
+
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+.table-wrap table { background: var(--surface); border: var(--bw) solid var(--edge); font-size: 15px; }
+.table-wrap th, .table-wrap td { border: 1px solid var(--hair); padding: 6px 12px; text-align: left; vertical-align: top; }
+.table-wrap th { background: var(--surface-2); font-family: var(--font-mono); font-size: 13px; } /* NINCS nagybetűsítés: a görög ρ-ból P lenne */
+
+.figure { margin: 16px 0; overflow-x: auto; }
+.figure svg { width: min(100%, 520px); height: auto; background: #fff; border: var(--bw) solid var(--edge); border-radius: var(--r); padding: 6px; display: block; }
+
+.outline { columns: 2 260px; margin: 8px 0; padding-left: 1.4em; }
+.outline li { break-inside: avoid; margin: 2px 0; }
+
+/* csak a tanár látja, ha bekapcsolta a tanári jegyzeteket */
+.teacher-only { display: none !important; }
+body.teacher-notes .teacher-only { display: block !important; }

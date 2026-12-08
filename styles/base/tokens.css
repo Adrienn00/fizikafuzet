@@ -1,0 +1,81 @@
+/* =====================================================================
+   DIZÁJN-ALAPOK (tokenek) – „Plakát” stílus (2026-11-23, a tanárnő választása)
+   Bauhaus-plakát: törtfehér papír, piros–kék–sárga–fekete, vastag fekete keret,
+   kemény eltolt árnyék, nagy kerek/szögletes formák.
+   Minden szín, betű, távolság innen jön; máshol csak var(--…) szerepeljen.
+   Részletek: docs/08-dizajnrendszer.md
+   ===================================================================== */
+:root {
+  /* felületek */
+  --bg: #f5f1e8;            /* plakátpapír */
+  --surface: #fffdf7;       /* lap, kártya */
+  --surface-2: #ebe5d6;     /* süllyesztett felület */
+  --ink: #0d0d0d;           /* fő szöveg, keretek */
+  --ink-2: #3d3a34;         /* másodlagos szöveg */
+  --ink-3: #6b665c;         /* halvány szöveg */
+  --hair: #d3cbb9;          /* vékony elválasztó */
+  --edge: #0d0d0d;          /* erős keret */
+  --shadow-c: #0d0d0d;      /* eltolt árnyék színe */
+
+  /* a plakát négy színe (mindkét módban ugyanaz) */
+  --red: #e63312;
+  --blue: #1d4ed8;
+  --sun: #ffc700;
+  --black: #0d0d0d;
+  --cream: #f5f1e8;
+
+  /* jelzőszínek */
+  --signal: var(--red);     /* fő kiemelés */
+  --signal-ink: #f5f1e8;
+  --signal-soft: #fbd9cf;
+  --electric: var(--blue);  /* linkek, mozgás */
+  --electric-soft: #dce4fb;
+  --vector: var(--red);     /* erők, nyilak */
+  --vector-soft: #fbd9cf;
+  --ok: #0f7a50;  --ok-soft: #d6efe2;
+  --bad: #c92a1c; --bad-soft: #fde2df;
+  --wait: #8a5a00; --wait-soft: #fff0c2;
+
+  /* betűk */
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, Consolas, monospace;
+  --fs: 17.5px;
+
+  /* formák */
+  --r: 0px;                 /* a plakát szögletes … */
+  --r-lg: 0px;
+  --round: 999px;           /* … a körök pedig teljesen kerekek */
+  --bw: 3px;                /* keretvastagság */
+  --bw-lg: 4px;
+  --shadow: 8px 8px 0 var(--shadow-c);
+  --shadow-sm: 4px 4px 0 var(--shadow-c);
+  --spring: cubic-bezier(.2, 1.6, .4, 1);
+  --ease-out: cubic-bezier(.2, 1, .3, 1);
+  --gutter: 16px;
+  --maxw: 1180px;
+  --dock-h: 66px;
+
+  /* régi nevek – a kísérletezők még ezeket használják */
+  --paper: var(--surface); --line: var(--hair); --blue-soft: var(--electric-soft);
+  --margin: var(--vector); --ink-soft: var(--ink-2); --card: var(--surface);
+  color-scheme: light;
+}
+
+/* sötét mód: fekete plakát, a négy szín marad */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121110; --surface: #1c1b18; --surface-2: #2a2823; --ink: #f5f1e8; --ink-2: #c9c2b4; --ink-3: #9a9385;
+    --hair: #3a372f; --edge: #f5f1e8; --shadow-c: #000;
+    --blue: #5b7fff; --signal-soft: #3d1a10; --electric-soft: #1c2550; --vector-soft: #3d1a10;
+    --ok: #46d49a; --ok-soft: #0f2d20; --bad: #ff6b5e; --bad-soft: #3a1714; --wait: #ffc14d; --wait-soft: #332507;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121110; --surface: #1c1b18; --surface-2: #2a2823; --ink: #f5f1e8; --ink-2: #c9c2b4; --ink-3: #9a9385;
+  --hair: #3a372f; --edge: #f5f1e8; --shadow-c: #000;
+  --blue: #5b7fff; --signal-soft: #3d1a10; --electric-soft: #1c2550; --vector-soft: #3d1a10;
+  --ok: #46d49a; --ok-soft: #0f2d20; --bad: #ff6b5e; --bad-soft: #3a1714; --wait: #ffc14d; --wait-soft: #332507;
+  color-scheme: dark;
+}
